@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dolce Attires - Refined. Timeless. Limited. Pre-order the Henley Shirt and Pinstripe Pants. First 50 pieces at 20% off." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>Dolce Attires - Refined. Timeless. Limited.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><path d='M16 4 L28 16 L16 28 L4 16 Z' fill='%23C9B99A'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --black:#0A0A0A; --charcoal:#1C1C1E; --ghost:#2A2A2C; --silver:#A8A8A8; --ivory:#F5F0E8; --beige:#C9B99A; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--black); color:var(--ivory); font-family:'Inter',sans-serif; font-weight:300; overflow-x:hidden; }
+    .serif { font-family:'Cormorant Garamond',serif; }
+    ::-webkit-scrollbar { width:3px; }
+    ::-webkit-scrollbar-track { background:var(--black); }
+    ::-webkit-scrollbar-thumb { background:var(--ghost); }
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeIn  { from{opacity:0;} to{opacity:1;} }
+    @keyframes breathe { 0%,100%{opacity:0.45;} 50%{opacity:1;} }
+    @keyframes urgentPulse { 0%,100%{box-shadow:0 0 0 0 rgba(201,185,154,0);} 50%{box-shadow:0 0 20px 4px rgba(201,185,154,0.18);} }
+    .eyebrow { font-family:'Inter',sans-serif; font-size:10px; font-weight:400; letter-spacing:0.3em; text-transform:uppercase; color:var(--beige); }
+    .divider  { height:1px; background:linear-gradient(90deg,transparent,var(--ghost),transparent); border:none; }
+    .btn { display:inline-block; background:transparent; border:1px solid var(--beige); color:var(--beige); font-family:'Inter',sans-serif; font-size:10px; font-weight:400; letter-spacing:0.24em; text-transform:uppercase; padding:14px 44px; cursor:pointer; position:relative; overflow:hidden; transition:color 0.35s ease; text-decoration:none; }
+    .btn::before { content:''; position:absolute; inset:0; background:var(--beige); transform:translateX(-101%); transition:transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+    .btn:hover::before { transform:translateX(0); }
+    .btn:hover { color:var(--black); }
+    .btn span { position:relative; z-index:1; }
+    .btn-ghost { background:transparent; border:1px solid var(--ghost); color:var(--silver); font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; padding:10px 22px; cursor:pointer; transition:border-color 0.3s,color 0.3s; }
+    .btn-ghost:hover { border-color:var(--silver); color:var(--ivory); }
+    .card { background:var(--charcoal); border:1px solid var(--ghost); transition:border-color 0.4s,transform 0.4s; }
+    .card:hover { border-color:rgba(201,185,154,0.35); transform:translateY(-3px); }
+    .combo-card { background:linear-gradient(135deg,#1C1C1E 0%,#222224 60%,#1C1C1E 100%); border:1px solid rgba(201,185,154,0.25); animation:urgentPulse 3s ease-in-out infinite; }
+    .benefit-row { border-bottom:1px solid var(--ghost); transition:background 0.3s; }
+    .benefit-row:hover { background:rgba(201,185,154,0.025); }
+    .nav-link { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--silver); cursor:pointer; transition:color 0.25s; text-decoration:none; display:inline-block; }
+    .nav-link:hover { color:var(--ivory); }
+    .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(14px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .modal { background:var(--charcoal); border:1px solid var(--ghost); max-width:580px; width:100%; max-height:88vh; overflow-y:auto; }
+    .slider-wrap  { position:relative; width:100%; overflow:hidden; background:#0d0d0f; }
+    .slider-track { display:flex; transition:transform 0.55s cubic-bezier(0.16,1,0.3,1); height:100%; }
+    .slider-img   { flex:0 0 100%; width:100%; object-fit:cover; object-position:center top; display:block; height:100%; }
+    .slider-btn   { position:absolute; top:50%; transform:translateY(-50%); background:rgba(10,10,10,0.6); border:1px solid var(--ghost); color:var(--ivory); width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; font-size:20px; line-height:1; transition:background 0.3s,border-color 0.3s; }
+    .slider-btn:hover { background:rgba(201,185,154,0.15); border-color:var(--beige); }
+    .slider-btn-prev { left:12px; }
+    .slider-btn-next { right:12px; }
+    .slider-dots  { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; }
+    .slider-dot   { width:5px; height:5px; border-radius:50%; background:rgba(245,240,232,0.3); cursor:pointer; transition:background 0.3s,transform 0.3s; }
+    .slider-dot-active { background:var(--beige); transform:scale(1.3); }
+    .rep-note { font-family:'Inter',sans-serif; font-size:8px; letter-spacing:0.1em; color:var(--silver); font-style:italic; text-align:center; padding:6px 12px; opacity:0.6; background:rgba(0,0,0,0.4); }
+    .urgency-bar { background:linear-gradient(90deg,var(--ghost),rgba(201,185,154,0.12),var(--ghost)); border-bottom:1px solid rgba(201,185,154,0.2); padding:11px 24px; text-align:center; }
+    @media (max-width:768px) {
+      .two-col { grid-template-columns:1fr !important; }
+      .nav-desktop { display:none !important; }
+      .nav-mobile-btn { display:flex !important; }
+      .combo-inner { flex-direction:column !important; text-align:center; align-items:center !important; }
+      .footer-inner { flex-direction:column !important; gap:28px !important; }
+    }
+    @media (min-width:769px) { .nav-mobile-btn { display:none !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- React 18 UMD — sets window.React and window.ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Load images first as a global variable -->
+  <script src="./images.js"></script>
+  <!-- Load app as a standard script -->
+  <script src="./app.js"></script>
+</body>
+</html>
